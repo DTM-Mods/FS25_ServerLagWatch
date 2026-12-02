@@ -1,0 +1,34 @@
+# Freezes (FRZ)
+The server measures every frame. A frame that takes too long is a freeze: the server writes one line to its log
+naming the script that took the most time (see TIME), and every player gets a notification with the same line in
+their own language (see TXT). Everything here runs on the server, except where it says "player".
+
+## Detecting a freeze
+- **FRZ-001** A server frame counts as a freeze when it took 250 ms or more. The frame's time is the game's dt or
+  the real time since the server's previous update (getTimeSec), whichever is longer, so a long stall counts even
+  though the game caps dt.
+- **FRZ-002** The first update after a map is loaded has no previous update to measure from and uses the game's dt
+  alone.
+
+## The freeze line
+- **FRZ-010** The culprit is the frame's biggest script total (TIME-043) when there is one and it is not smaller than
+  the slowest single call remembered (TIME-050): `<name>, X ms in N calls`, or `<name>, X ms in 1 call` for one
+  call. Otherwise it is the slowest single call: `<name>, X ms`, followed by `, +N MB` when its Lua memory was
+  measured. With neither, the culprit is "unknown".
+- **FRZ-011** Every freeze writes `[ServerLagWatch] SERVER FROZE for D ms. Slowest script: C. Watched scripts: W ms,
+  outside: O ms` to the server log, with C in the server's language, W the frame's watched time (TIME-041) but at
+  most D, and O = D - W. There is no cooldown on the log line.
+
+## The players' notification
+- **FRZ-020** On a freeze the server sends the freeze (its length in whole ms and the culprit with its tokens) to
+  every player, at most once per 10,000 ms of game time (g_time); freezes in between are only logged.
+- **FRZ-021** On a self-hosted game (no dedicated server) the host sees the notification too, at the same time;
+  a dedicated server shows none.
+- **FRZ-022** A player shows the freeze as a critical in-game notification `Server froze S s - C` in their own
+  language: S is the length in seconds with one decimal, written by the game's number format of the player's
+  language (`%.1f` when the game has none), and C is the culprit in the player's language. The same line goes to
+  the player's log.
+
+## Memory
+- **FRZ-030** Every 60,000 ms of server frame time (FRZ-001) the server logs `[ServerLagWatch] Lua memory N MB` when
+  the game gives a Lua memory readout (collectgarbage "count"); without one it logs nothing.
