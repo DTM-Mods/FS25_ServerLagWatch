@@ -118,6 +118,12 @@ def unloading_stops_watching():
     game.run("ServerLagWatch:loadMap('map')")
     game.update(16, real=1)
     check(game.ev("#savesRun") == 1, "PKG-013 and doesn't run when the next map is loaded")
+    game = new_game(setup="MEM_KB = 1000")
+    game.run('s = newSpec("S", {onUpdate = 1/64}); a = newVehicle("a", {onUpdate = {s}}); a.alloc = 102400')
+    game.run('ServerLagWatch:deleteMap(); clearLogs(); SpecializationUtil.raiseEvent(a, "onUpdate")')
+    check(game.logged("[ServerLagWatch] S:onUpdate (a) added 100 MB of Lua memory in one call (15 ms)") is not None
+          and game.ev("#specCalls") == 1,
+          f"PKG-013 TIME-051 the timers stay in place: a big allocation is still logged: {game.logs()}")
     server = new_game()
     player = new_game(server=False)
     deliver(server, player, "ServerHeartbeatEvent.new()", "ServerHeartbeatEvent")

@@ -251,6 +251,30 @@ def systems_and_managers_are_timed():
 
 
 @test
+def no_mission_no_updateables():
+    game = new_game(setup="g_npcManager = newUpdater(1/64); origNpc = g_npcManager.update; g_currentMission = nil")
+    check(game.logged("Watching 0 mod update scripts, 0 updateables/managers") is not None
+          and game.ev("g_npcManager.update == origNpc"),
+          f"TIME-031 without a mission at map load nothing is timed, not even the global managers: {game.logs()}")
+
+
+@test
+def a_mod_listener_that_is_also_an_updateable():
+    game = new_game(setup="""
+        g_modIsLoaded.FS25_Other = true
+        FS25_Other = {Listener = newUpdater(1/32, {loadMap = function() end})}
+        g_currentMission.updateables = {FS25_Other.Listener}
+    """)
+    check(game.logged("Watching 1 mod update scripts, 1 updateables/managers") is not None,
+          f"TIME-031 the listener gets both timers: {game.logs()}")
+    culprit = game.culprit_of("FS25_Other.Listener:update(16)")
+    check(culprit == "mod FS25_Other: Listener:update, 31 ms in 1 call",
+          f"TIME-031 its time counts once, under the mod listener's name: {culprit}")
+    check(game.freeze()[2] == 31, f"TIME-031 and once in the watched time: {game.freeze_line()}")
+    check(game.ev("#FS25_Other.Listener.calls") == 1, "TIME-031 its update runs once")
+
+
+@test
 def an_object_found_twice_is_timed_once():
     game = new_game(setup="""
         env = newUpdater(1/64); g_currentMission.environment = env; g_currentMission.updateables = {env}
@@ -320,6 +344,19 @@ def names_from_source_and_class():
         check(culprit == name + ", 31 ms in 1 call", f"{message}: {culprit}")
 
 
+@test
+def no_debug_library_is_base_game_unknown():
+    game = new_game(setup=r"""
+        Environment = {update = loadstring("return function(self) NOW = NOW + 1/32 end", "@dataS/scripts/environment/Environment.lua")()}
+        envObj = setmetatable({}, {__index = Environment})
+        g_currentMission.updateables = {envObj}
+        debug = nil
+    """)
+    culprit = game.culprit_of("envObj:update()")
+    check(culprit == "base game?: Environment:update, 31 ms in 1 call",
+          f"TIME-033 without a debug library the file can't be told: base game?: {culprit}")
+
+
 # --- frame totals -----------------------------------------------------------------------------------------------
 
 @test
@@ -386,6 +423,29 @@ def no_total_under_one_ms():
     game.update()
     game.run('a.cost = 1/128; SpecializationUtil.raiseEvent(a, "onUpdate"); b = newVehicle("b", {onUpdate = {newSpec("T", {onUpdate = 1/64})}}); SpecializationUtil.raiseEvent(b, "onUpdate")')
     check(game.ev("culpritName()") == "vehicle/placeable T:onUpdate (b)", "TIME-043 the biggest total is the one with the most time")
+
+
+@test
+def a_script_error_inside_a_timed_call():
+    game = new_game()
+    game.run("""
+        bad = {className = "Bad", onUpdate = function(object) NOW = NOW + 1/64; error("boom", 0) end}
+        badObj = newVehicle("bad", {onUpdate = {bad}})
+        s = newSpec("S", {onUpdate = 1/32})
+        a = newVehicle("a", {onUpdate = {s}})
+    """)
+    game.update()
+    game.run('ok, err = pcall(SpecializationUtil.raiseEvent, badObj, "onUpdate")')
+    check(game.ev("ok == false and err == 'boom'"), "TIME-044 the error passes on unchanged")
+    game.run('SpecializationUtil.raiseEvent(a, "onUpdate")')
+    game.update(300)
+    _, culprit, watched, _ = game.freeze()
+    check(culprit == "vehicle/placeable S:onUpdate (a), 31 ms in 1 call",
+          f"TIME-044 the failed call adds nothing to the totals, the call after it adds to its own: {culprit}")
+    check(watched == 0, f"TIME-044 the call after the failed one is not in that frame's watched time: {watched}")
+    game.run('SpecializationUtil.raiseEvent(a, "onUpdate")')
+    game.update(300)
+    check(game.freeze()[2] == 31, f"TIME-044 from the next frame on the watched time counts again: {game.freeze_line()}")
 
 
 # --- slow calls -------------------------------------------------------------------------------------------------

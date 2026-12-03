@@ -7,8 +7,9 @@ their own language (see TXT). Everything here runs on the server, except where i
 - **FRZ-001** A server frame counts as a freeze when it took 250 ms or more. The frame's time is the game's dt or
   the real time since the server's previous update (getTimeSec), whichever is longer, so a long stall counts even
   though the game caps dt.
-- **FRZ-002** The first update after a map is loaded has no previous update to measure from and uses the game's dt
-  alone.
+- **FRZ-002** The server's first update after the script is loaded has no previous update to measure from and uses
+  the game's dt alone. Unloading a map doesn't forget the last update's time: the first update of a map loaded later
+  in the same session measures from the last update before the unload.
 
 ## The freeze line
 - **FRZ-010** The culprit is the frame's biggest script total (TIME-043) when there is one and it is not smaller than
@@ -27,7 +28,7 @@ their own language (see TXT). Everything here runs on the server, except where i
 - **FRZ-022** A player shows the freeze as a critical in-game notification `Server froze S s - C` in their own
   language: S is the length in seconds with one decimal, written by the game's number format of the player's
   language (`%.1f` when the game has none), and C is the culprit in the player's language. The same line goes to
-  the player's log.
+  the player's log, which is all that happens when there is no mission or it takes no notifications.
 
 ## Memory
 - **FRZ-030** Every 60,000 ms of server frame time (FRZ-001) the server logs `[ServerLagWatch] Lua memory N MB` when

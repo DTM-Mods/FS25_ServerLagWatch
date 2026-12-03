@@ -43,12 +43,14 @@ took the most. The timers change nothing else: every timed function still runs w
   g_farmManager, g_fieldManager, g_farmlandManager, g_npcManager, g_soundManager, g_animationManager,
   g_effectManager, g_achievementManager, g_collectiblesManager), each one that exists and has an update function is
   timed. The mission itself and the mod's own table are never timed, an object without an update is left alone,
-  and no object is timed twice.
+  and no object is timed twice here. Another mod's event listener (TIME-020) that is also an updateable gets both
+  timers, one inside the other, so its time counts once (TIME-040) under the mod listener's name. When the game has
+  no mission at map load, no updateable, system or manager is timed.
 - **TIME-032** A timed object runs its own update, or, when it has none of its own, its class's update looked up
   at each call (a later hook on the class still runs), with the same arguments.
 - **TIME-033** Such a total is named `<source>: <Class>:update`. The source is `mod <ModName>` when the update
   function's file lies in a mods folder (without `.zip`), `base game` when the file is in the game's dataS, and
-  `base game?` otherwise. The class is the name ClassUtil gives the object, else the global name of its class
+  `base game?` otherwise, also when the game has no debug library to tell the file. The class is the name ClassUtil gives the object, else the global name of its class
   table, else where it was found (`updateable`, `mission.<system>`, the manager's global name).
 
 ## Frame totals
@@ -59,6 +61,9 @@ took the most. The timers change nothing else: every timed function still runs w
   of earlier frames don't count.
 - **TIME-043** The frame's biggest total is the script with the most time in the frame; there is none when no
   script reached 1 ms.
+- **TIME-044** A timed call that stops with a script error passes the error on unchanged and adds nothing to the
+  totals. The calls after it in that frame still add to their totals but not to the watched time (they count as
+  inside the failed call); from the next frame on the watched time counts normally again.
 
 ## Slow calls
 - **TIME-050** A single timed call (a whole call, inner calls included) of 40 ms or more is remembered when it is

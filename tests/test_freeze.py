@@ -39,6 +39,12 @@ def first_update_uses_dt_alone():
     game.update(300)
     check(game.freeze() is not None and game.freeze()[0] == 300,
           f"FRZ-002 the first update's dt still counts: {game.freeze_line()}")
+    game = new_game()
+    game.update(16)
+    game.run("ServerLagWatch:deleteMap(); spend(30); ServerLagWatch:loadMap('map')")
+    game.update(16)
+    check(game.freeze() is not None and game.freeze()[0] == 30015,
+          f"FRZ-002 a map loaded later in the same session measures from the last update before the unload: {game.freeze_line()}")
 
 
 # --- the freeze line --------------------------------------------------------------------------------------------
@@ -185,6 +191,12 @@ def player_reads_it_in_their_own_language():
     deliver(server, player, 'ServerLagEvent.new(1250, "{slw_unknown}")', "ServerLagEvent")
     check(player.ev("notifications[1].text") == "Server froze 1.2 s - unknown",
           f"FRZ-022 without the game's number format: %.1f: {player.ev('notifications[1].text')}")
+    for mission in ("nil", "{}"):
+        player = new_game(server=False)
+        player.run(f"g_currentMission = {mission}")
+        deliver(server, player, 'ServerLagEvent.new(1250, "{slw_unknown}")', "ServerLagEvent")
+        check(player.logged("[ServerLagWatch] Server froze 1.2 s - unknown") is not None and player.ev("#notifications") == 0,
+              f"FRZ-022 with g_currentMission = {mission} only the log line: {player.logs()}")
 
 
 # --- memory -----------------------------------------------------------------------------------------------------
