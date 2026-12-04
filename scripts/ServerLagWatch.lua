@@ -945,6 +945,9 @@ function ServerLagWatch:update(dt)
     local now = clock()
     if self.lastUpdateClock ~= nil then
         dt = math.max(dt, (now - self.lastUpdateClock) * 1000)
+    else
+        -- the map's first update: a slow call while loading (or from an unloaded map) is no culprit
+        self.worst = nil
     end
     self.lastUpdateClock = now
     self.updateHeartbeat(now)

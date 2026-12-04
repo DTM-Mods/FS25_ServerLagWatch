@@ -555,6 +555,24 @@ def slow_call_is_forgotten_after_a_freeze():
     check(game.freeze()[1] == "unknown", f"TIME-052 after the freeze it is forgotten: {game.freeze_line()}")
 
 
+@test
+def a_slow_call_while_the_map_loads_is_no_culprit():
+    game = new_game()
+    game.run('s = newSpec("S", {onLoad = 1/8}); a = newVehicle("a", {onLoad = {s}})')
+    game.run('SpecializationUtil.raiseEvent(a, "onLoad")')  # a vehicle loading before the first update
+    check(game.ev("ServerLagWatch.worst ~= nil"), "the 125 ms call is remembered")
+    game.update()
+    game.update(300)
+    check(game.freeze()[1] == "unknown",
+          f"TIME-053 the first update forgets a slow call made while the map loaded: {game.freeze_line()}")
+    game.run('SpecializationUtil.raiseEvent(a, "onLoad")')  # a slow call at the end of this map
+    game.run("ServerLagWatch:deleteMap(); ServerLagWatch:loadMap('map')")
+    game.update()
+    game.update(300)
+    check(game.freeze()[1] == "unknown",
+          f"TIME-053 nor one made before the earlier map was unloaded: {game.freeze_line()}")
+
+
 def _slow_call_then_frames(remaining_offset):
     game = new_game()
     game.run('s = newSpec("S", {onUpdate = 1/8}); a = newVehicle("a", {onUpdate = {s}})')

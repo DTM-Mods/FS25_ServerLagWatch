@@ -9,6 +9,7 @@
 - Fixed: a frame of exactly a quarter of a second (250 ms) no longer counts as a freeze; only longer ones do, as the README and the description say.
 - Fixed: a player's log line "Server answering again after X s" now gives how long the server really was silent (from its last heartbeat before the silence to the first one after it), not the time the letters showed plus 3 seconds.
 - Fixed: a self-hosted game that loads another savegame without restarting the game no longer stacks a second set of timers on the vehicle, placeable and mod scripts, and its first freeze is always notified, however recently the last map sent one.
+- Fixed: a slow script call made while the map loads (or before another savegame was loaded) is no longer named as the slowest script of a later freeze.
 - A mod's event listener that is also an updateable is timed once, not twice (one inside the other); the time counted was already right.
 
 ## 1.6.0.1

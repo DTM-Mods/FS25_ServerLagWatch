@@ -79,3 +79,6 @@ took the most. The timers change nothing else: every timed function still runs w
   only measured when the game gives a Lua memory readout.
 - **TIME-052** The remembered slow call is forgotten after every freeze and every 60,000 ms of server frame time
   (FRZ-030), so an old slow call is not blamed for a later freeze.
+- **TIME-053** The server's first update of a map (FRZ-002) forgets the remembered slow call before it looks for a
+  freeze, so a slow call made while the map loaded, or before an earlier map was unloaded in the same session, is
+  never named as the culprit of a freeze.
