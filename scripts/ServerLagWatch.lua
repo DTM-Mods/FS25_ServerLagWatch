@@ -898,6 +898,8 @@ function ServerLagWatch:deleteMap()
     self.saveShownAt = nil
     self.lastHeartbeat = nil
     self.lagShownAt = nil
+    -- the next map's first update must not measure the time spent in the menus and loading as a freeze
+    self.lastUpdateClock = nil
 end
 
 function ServerLagWatch:update(dt)

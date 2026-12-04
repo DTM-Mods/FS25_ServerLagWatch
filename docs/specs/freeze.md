@@ -8,8 +8,9 @@ their own language (see TXT). Everything here runs on the server, except where i
   the real time since the server's previous update (getTimeSec), whichever is longer, so a long stall counts even
   though the game caps dt.
 - **FRZ-002** The server's first update after the script is loaded has no previous update to measure from and uses
-  the game's dt alone. Unloading a map doesn't forget the last update's time: the first update of a map loaded later
-  in the same session measures from the last update before the unload.
+  the game's dt alone. Unloading a map forgets the last update's time, so the first update of a map loaded later in
+  the same session (a self-hosted game loading another savegame) also uses the game's dt alone: the time spent in
+  the menus and loading is no freeze.
 
 ## The freeze line
 - **FRZ-010** The culprit is the frame's biggest script total (TIME-043) when there is one and it is not smaller than

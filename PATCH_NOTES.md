@@ -4,6 +4,10 @@
 
 # Patch notes
 
+## 1.6.0.1
+
+- Fixed: a self-hosted game that loads another savegame without restarting the game no longer reports the time spent in the menus and loading as a server freeze (a false "SERVER FROZE" line and notification).
+
 ## 1.6.0.0
 
 - The profanity filter moved to its own mod, **FS25_NoProfanityFilter**. Install that one to keep chat, names and license plates unfiltered; this mod no longer touches the filter.

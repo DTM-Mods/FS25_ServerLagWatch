@@ -42,9 +42,14 @@ def first_update_uses_dt_alone():
     game = new_game()
     game.update(16)
     game.run("ServerLagWatch:deleteMap(); spend(30); ServerLagWatch:loadMap('map')")
+    check(game.ev("ServerLagWatch.lastUpdateClock") is None, "FRZ-002 PKG-013 unloading the map forgets the last update's time")
     game.update(16)
-    check(game.freeze() is not None and game.freeze()[0] == 30015,
-          f"FRZ-002 a map loaded later in the same session measures from the last update before the unload: {game.freeze_line()}")
+    check(game.freeze_line() is None and game.ev("countBroadcasts(ServerLagEvent)") == 0,
+          f"FRZ-002 the first update of a map loaded later in the same session is no freeze and notifies no one: {game.freeze_line()}")
+    game.run("spend(0.3)")
+    game.update(16)
+    check(game.freeze() is not None and 300 <= game.freeze()[0] < 1000,
+          f"FRZ-002 the next update measures real time again: {game.freeze_line()}")
 
 
 # --- the freeze line --------------------------------------------------------------------------------------------

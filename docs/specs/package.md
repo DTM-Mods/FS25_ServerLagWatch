@@ -25,6 +25,7 @@ the messages.
   Freeze threshold 250 ms. Lua memory readout available (X MB now).`, with `not available` when the game gives
   no Lua memory readout.
 - **PKG-013** Unloading the map stops the watching: no more freeze lines, saves and file writes go straight to
-  the game, and a running or waiting save, both screen messages and the last heartbeat are forgotten. The timers
+  the game, and a running or waiting save, both screen messages, the last heartbeat and the last update's time
+  (FRZ-002) are forgotten. The timers
   on the scripts (TIME) stay in place, so a call that adds 100,000 KB of Lua memory or more is still logged
   (TIME-051).

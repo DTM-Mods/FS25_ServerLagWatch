@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.6.0.0</version>
+    <version>1.6.0.1</version>
 
     <title>
         <en>Server Lag Watch</en>
@@ -21,6 +21,9 @@ Every time the server saves the game, every player sees big red "SERVER SAVE" le
 When the server stops answering for 3 seconds, every player sees big red "SERVER LAG WATCH" letters in the middle of the screen until it answers again.
 
 Apart from that it changes nothing in the game, it only measures and reports.
+
+Changelog 1.6.0.1:
+- Fixed: a self-hosted game that loads another savegame no longer reports the time spent in the menus as a server freeze.
 
 Changelog 1.6.0.0:
 - The profanity filter moved to its own mod, FS25_NoProfanityFilter. Install that one to keep chat, names and license plates unfiltered.
@@ -42,6 +45,9 @@ Wenn der Server 3 Sekunden lang nicht antwortet, sieht jeder Spieler große rote
 
 Abgesehen davon ändert er nichts am Spiel, er misst nur und meldet.
 
+Changelog 1.6.0.1:
+- Behoben: Ein selbst gehostetes Spiel, das einen weiteren Spielstand lädt, meldet die Zeit in den Menüs nicht mehr als Server-Hänger.
+
 Changelog 1.6.0.0:
 - Der Schimpfwortfilter ist in einen eigenen Mod umgezogen, FS25_NoProfanityFilter. Diesen installieren, damit Chat, Namen und Kennzeichen weiter ungefiltert bleiben.
 
@@ -61,6 +67,9 @@ Chaque fois que le serveur sauvegarde la partie, chaque joueur voit de grandes l
 Quand le serveur ne répond plus pendant 3 secondes, chaque joueur voit de grandes lettres rouges "SERVER LAG WATCH" au milieu de l'écran jusqu'à ce qu'il réponde à nouveau.
 
 À part ça, il ne change rien au jeu, il mesure et signale seulement.
+
+Changelog 1.6.0.1:
+- Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne signale plus le temps passé dans les menus comme un gel du serveur.
 
 Changelog 1.6.0.0:
 - Le filtre de grossièretés a déménagé dans son propre mod, FS25_NoProfanityFilter. Installe-le pour garder le chat, les noms et les plaques non filtrés.
@@ -82,6 +91,9 @@ Quand le serveur ne répond plus pendant 3 secondes, chaque joueur voit de grand
 
 À part ça, il ne change rien au jeu, il mesure et signale seulement.
 
+Changelog 1.6.0.1:
+- Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne signale plus le temps passé dans les menus comme un gel du serveur.
+
 Changelog 1.6.0.0:
 - Le filtre de grossièretés a déménagé dans son propre mod, FS25_NoProfanityFilter. Installe-le pour garder le clavardage, les noms et les plaques non filtrés.
 
@@ -101,6 +113,9 @@ Cada vez que el servidor guarda la partida, cada jugador ve grandes letras rojas
 Cuando el servidor deja de responder durante 3 segundos, cada jugador ve grandes letras rojas "SERVER LAG WATCH" en el centro de la pantalla hasta que vuelve a responder.
 
 Aparte de eso no cambia nada del juego, solo mide e informa.
+
+Changelog 1.6.0.1:
+- Corregido: una partida alojada por ti que carga otra partida guardada ya no informa del tiempo en los menús como una congelación del servidor.
 
 Changelog 1.6.0.0:
 - El filtro de palabrotas pasó a su propio mod, FS25_NoProfanityFilter. Instálalo para que el chat, los nombres y las matrículas sigan sin filtrar.
@@ -122,6 +137,9 @@ Cuando el servidor deja de responder durante 3 segundos, cada jugador ve grandes
 
 Aparte de eso no cambia nada del juego, solo mide e informa.
 
+Changelog 1.6.0.1:
+- Corregido: una partida alojada por ti que carga otra partida guardada ya no reporta el tiempo en los menús como un congelamiento del servidor.
+
 Changelog 1.6.0.0:
 - El filtro de groserías pasó a su propio mod, FS25_NoProfanityFilter. Instálalo para que el chat, los nombres y las placas sigan sin filtrar.
 
@@ -141,6 +159,9 @@ Ogni volta che il server salva la partita, ogni giocatore vede grandi lettere ro
 Quando il server smette di rispondere per 3 secondi, ogni giocatore vede grandi lettere rosse "SERVER LAG WATCH" al centro dello schermo finché non risponde di nuovo.
 
 A parte questo non cambia nulla nel gioco, misura e segnala soltanto.
+
+Changelog 1.6.0.1:
+- Corretto: una partita ospitata in proprio che carica un altro salvataggio non segnala più il tempo passato nei menu come un blocco del server.
 
 Changelog 1.6.0.0:
 - Il filtro delle parolacce è passato a una mod a sé, FS25_NoProfanityFilter. Installala per lasciare chat, nomi e targhe senza filtro.
@@ -162,6 +183,9 @@ Quando o servidor deixa de responder durante 3 segundos, cada jogador vê grande
 
 Fora isso não muda nada no jogo, só mede e informa.
 
+Changelog 1.6.0.1:
+- Corrigido: um jogo alojado por ti que carrega outro jogo guardado já não indica o tempo passado nos menus como um congelamento do servidor.
+
 Changelog 1.6.0.0:
 - O filtro de palavrões passou para um mod próprio, FS25_NoProfanityFilter. Instala esse para manter o chat, os nomes e as matrículas sem filtro.
 
@@ -181,6 +205,9 @@ Toda vez que o servidor salva o jogo, cada jogador vê grandes letras vermelhas 
 Quando o servidor para de responder por 3 segundos, cada jogador vê grandes letras vermelhas "SERVER LAG WATCH" no meio da tela até ele responder de novo.
 
 Fora isso não muda nada no jogo, só mede e informa.
+
+Changelog 1.6.0.1:
+- Corrigido: um jogo hospedado por você que carrega outro jogo salvo não informa mais o tempo nos menus como um congelamento do servidor.
 
 Changelog 1.6.0.0:
 - O filtro de palavrões passou para um mod próprio, FS25_NoProfanityFilter. Instale esse para manter o chat, os nomes e as placas sem filtro.
@@ -202,6 +229,9 @@ Als de server 3 seconden niet antwoordt, ziet elke speler grote rode letters "SE
 
 Verder verandert hij niets aan het spel, hij meet en meldt alleen.
 
+Changelog 1.6.0.1:
+- Opgelost: een zelf gehost spel dat een andere savegame laadt, meldt de tijd in de menu's niet meer als een serverbevriezing.
+
 Changelog 1.6.0.0:
 - Het scheldwoordenfilter is verhuisd naar een eigen mod, FS25_NoProfanityFilter. Installeer die om chat, namen en kentekens ongefilterd te houden.
 
@@ -221,6 +251,9 @@ Za każdym razem, gdy serwer zapisuje grę, każdy gracz widzi duże czerwone li
 Gdy serwer nie odpowiada przez 3 sekundy, każdy gracz widzi duże czerwone litery "SERVER LAG WATCH" na środku ekranu, aż serwer znów odpowie.
 
 Poza tym niczego w grze nie zmienia, tylko mierzy i zgłasza.
+
+Changelog 1.6.0.1:
+- Naprawiono: gra hostowana samodzielnie, która wczytuje inny zapis, nie zgłasza już czasu spędzonego w menu jako zawieszenia serwera.
 
 Changelog 1.6.0.0:
 - Filtr wulgaryzmów przeniesiono do osobnego moda, FS25_NoProfanityFilter. Zainstaluj go, aby czat, nazwy i tablice pozostały niefiltrowane.
@@ -242,6 +275,9 @@ Když server 3 sekundy neodpovídá, vidí každý hráč uprostřed obrazovky v
 
 Jinak ve hře nic nemění, jen měří a hlásí.
 
+Changelog 1.6.0.1:
+- Opraveno: hra hostovaná u sebe, která načte jinou uloženou hru, už nehlásí čas strávený v menu jako zamrznutí serveru.
+
 Changelog 1.6.0.0:
 - Filtr vulgarismů se přesunul do vlastního modu, FS25_NoProfanityFilter. Nainstaluj ho, aby chat, jména a SPZ zůstaly nefiltrované.
 
@@ -261,6 +297,9 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 Когда сервер не отвечает 3 секунды, каждый игрок видит большие красные буквы "SERVER LAG WATCH" посреди экрана, пока сервер снова не ответит.
 
 В остальном он ничего в игре не меняет, только измеряет и сообщает.
+
+Changelog 1.6.0.1:
+- Исправлено: игра на собственном сервере, загружающая другое сохранение, больше не сообщает время в меню как зависание сервера.
 
 Changelog 1.6.0.0:
 - Фильтр нецензурных слов вынесен в отдельный мод, FS25_NoProfanityFilter. Установите его, чтобы чат, имена и номерные знаки оставались без фильтра.
@@ -282,6 +321,9 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 
 Інакше він нічого в грі не змінює, лише вимірює й повідомляє.
 
+Changelog 1.6.0.1:
+- Виправлено: гра на власному сервері, що завантажує інше збереження, більше не повідомляє час у меню як зависання сервера.
+
 Changelog 1.6.0.0:
 - Фільтр лайливих слів винесено в окремий мод, FS25_NoProfanityFilter. Встановіть його, щоб чат, імена й номерні знаки лишалися без фільтра.
 
@@ -301,6 +343,9 @@ Minden alkalommal, amikor a szerver menti a játékot, minden játékos nagy pir
 Ha a szerver 3 másodpercig nem válaszol, minden játékos nagy piros "SERVER LAG WATCH" betűket lát a képernyő közepén, amíg újra nem válaszol.
 
 Ezen kívül semmit nem változtat a játékon, csak mér és jelez.
+
+Changelog 1.6.0.1:
+- Javítva: a saját gépen hosztolt játék egy másik mentés betöltésekor már nem jelenti a menükben töltött időt szerverfagyásként.
 
 Changelog 1.6.0.0:
 - A trágárságszűrő saját modba költözött: FS25_NoProfanityFilter. Azt telepítsd, ha a chat, a nevek és a rendszámok szűretlenek maradjanak.
@@ -322,6 +367,9 @@ Când serverul nu mai răspunde timp de 3 secunde, fiecare jucător vede litere 
 
 În rest nu schimbă nimic în joc, doar măsoară și raportează.
 
+Changelog 1.6.0.1:
+- Remediat: un joc găzduit de tine care încarcă altă salvare nu mai raportează timpul petrecut în meniuri ca o înghețare a serverului.
+
 Changelog 1.6.0.0:
 - Filtrul de limbaj vulgar s-a mutat în propriul mod, FS25_NoProfanityFilter. Instalează-l ca chatul, numele și numerele de înmatriculare să rămână nefiltrate.
 
@@ -341,6 +389,9 @@ Sunucu oyunu her kaydettiğinde, kayıt bitene kadar her oyuncu ekranın ortası
 Sunucu 3 saniye yanıt vermezse, yeniden yanıt verene kadar her oyuncu ekranın ortasında büyük kırmızı "SERVER LAG WATCH" harfleri görür.
 
 Bunun dışında oyunda hiçbir şeyi değiştirmez, yalnızca ölçer ve bildirir.
+
+Changelog 1.6.0.1:
+- Düzeltildi: kendi barındırdığın oyun başka bir kaydı yüklediğinde menülerde geçen süreyi artık sunucu donması olarak bildirmiyor.
 
 Changelog 1.6.0.0:
 - Küfür filtresi kendi moduna taşındı: FS25_NoProfanityFilter. Sohbet, isimler ve plakalar filtresiz kalsın istiyorsan onu kur.
@@ -362,6 +413,9 @@ Når serveren ikke svarer i 3 sekunder, ser hver spiller store røde bogstaver "
 
 Ud over det ændrer den intet i spillet, den måler og melder kun.
 
+Changelog 1.6.0.1:
+- Rettet: et selvhostet spil, der indlæser et andet gemt spil, melder ikke længere tiden i menuerne som en serverfrysning.
+
 Changelog 1.6.0.0:
 - Bandeordsfilteret er flyttet til sin egen mod, FS25_NoProfanityFilter. Installer den for at holde chat, navne og nummerplader ufiltrerede.
 
@@ -381,6 +435,9 @@ Varje gång servern sparar spelet ser varje spelare stora röda bokstäver "SERV
 När servern inte svarar på 3 sekunder ser varje spelare stora röda bokstäver "SERVER LAG WATCH" mitt på skärmen tills den svarar igen.
 
 Utöver det ändrar den ingenting i spelet, den bara mäter och rapporterar.
+
+Changelog 1.6.0.1:
+- Åtgärdat: ett självhostat spel som läser in ett annat sparat spel rapporterar inte längre tiden i menyerna som en serverfrysning.
 
 Changelog 1.6.0.0:
 - Svordomsfiltret har flyttat till en egen mod, FS25_NoProfanityFilter. Installera den för att hålla chatt, namn och registreringsskyltar ofiltrerade.
@@ -402,6 +459,9 @@ Når serveren ikke svarer på 3 sekunder, ser hver spiller store røde bokstaver
 
 Utover det endrer den ingenting i spillet, den bare måler og melder.
 
+Changelog 1.6.0.1:
+- Rettet: et selvhostet spill som laster inn et annet lagret spill, melder ikke lenger tiden i menyene som en serverfrysning.
+
 Changelog 1.6.0.0:
 - Banneordfilteret er flyttet til sin egen mod, FS25_NoProfanityFilter. Installer den for å holde chat, navn og skilt ufiltrert.
 
@@ -421,6 +481,9 @@ Aina kun palvelin tallentaa pelin, jokainen pelaaja näkee isot punaiset kirjaim
 Kun palvelin ei vastaa 3 sekuntiin, jokainen pelaaja näkee isot punaiset kirjaimet "SERVER LAG WATCH" keskellä ruutua, kunnes se vastaa taas.
 
 Muuten se ei muuta pelissä mitään, se vain mittaa ja ilmoittaa.
+
+Changelog 1.6.0.1:
+- Korjattu: itse isännöity peli, joka lataa toisen tallennuksen, ei enää ilmoita valikoissa kulunutta aikaa palvelimen jäätymiseksi.
 
 Changelog 1.6.0.0:
 - Kirosanasuodatin siirtyi omaan modiinsa, FS25_NoProfanityFilter. Asenna se, jos haluat chatin, nimien ja rekisterikilpien pysyvän suodattamattomina.
@@ -442,6 +505,9 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 
 それ以外はゲームを何も変えず、計測して知らせるだけです。
 
+Changelog 1.6.0.1:
+- 修正: 自分でホストしたゲームで別のセーブデータを読み込んだとき、メニューにいた時間がサーバーのフリーズとして報告されなくなりました。
+
 Changelog 1.6.0.0:
 - 不適切な言葉のフィルターは専用のMOD「FS25_NoProfanityFilter」に移りました。チャット、名前、ナンバープレートをフィルターなしのままにするには、そちらを導入してください。
 
@@ -461,6 +527,9 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 서버가 3초 동안 응답하지 않으면 다시 응답할 때까지 모든 플레이어의 화면 가운데에 크고 빨간 글자 "SERVER LAG WATCH"가 표시됩니다.
 
 채팅, 이름, 번호판에 입력한 그대로 표시됩니다. 그 밖에는 게임에서 아무것도 바꾸지 않고 측정하고 알리기만 합니다.
+
+Changelog 1.6.0.1:
+- 수정: 직접 호스팅한 게임에서 다른 저장 파일을 불러올 때 메뉴에 있던 시간이 더 이상 서버 멈춤으로 보고되지 않습니다.
 
 Changelog 1.6.0.0:
 - 욕설 필터는 별도의 모드 FS25_NoProfanityFilter로 옮겨졌습니다. 채팅, 이름, 번호판을 필터 없이 유지하려면 그 모드를 설치하세요.
@@ -482,6 +551,9 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 
 除此之外它不改变游戏中的任何东西，只负责测量和报告。
 
+Changelog 1.6.0.1:
+- 修复：自建主机的游戏读取另一个存档时，不再把在菜单中度过的时间报告为服务器卡顿。
+
 Changelog 1.6.0.0:
 - 脏话过滤功能已移到独立模组 FS25_NoProfanityFilter。如需让聊天、名字和车牌保持不过滤，请安装该模组。
 
@@ -501,6 +573,9 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 當伺服器 3 秒沒有回應時，每位玩家都會在螢幕中央看到紅色大字"SERVER LAG WATCH"，直到伺服器恢復回應。
 
 除此之外它不改變遊戲中的任何東西，只負責測量和回報。
+
+Changelog 1.6.0.1:
+- 修正：自架主機的遊戲讀取另一個存檔時，不再把在選單中度過的時間回報為伺服器卡頓。
 
 Changelog 1.6.0.0:
 - 髒話過濾功能已移到獨立模組 FS25_NoProfanityFilter。如需讓聊天、名字和車牌保持不過濾，請安裝該模組。
@@ -522,6 +597,9 @@ Jika server tidak menjawab selama 3 detik, setiap pemain melihat huruf merah bes
 
 Selain itu, mod ini tidak mengubah apa pun di game, hanya mengukur dan melaporkan.
 
+Changelog 1.6.0.1:
+- Diperbaiki: game yang di-host sendiri dan memuat savegame lain tidak lagi melaporkan waktu di menu sebagai server macet.
+
 Changelog 1.6.0.0:
 - Filter kata kasar pindah ke mod tersendiri, FS25_NoProfanityFilter. Pasang mod itu agar obrolan, nama, dan pelat nomor tetap tanpa filter.
 
@@ -541,6 +619,9 @@ Mỗi lần máy chủ lưu game, mọi người chơi thấy chữ đỏ lớn 
 Khi máy chủ không phản hồi trong 3 giây, mọi người chơi thấy chữ đỏ lớn "SERVER LAG WATCH" giữa màn hình cho đến khi nó phản hồi lại.
 
 Ngoài ra mod không thay đổi gì trong game, chỉ đo và báo cáo.
+
+Changelog 1.6.0.1:
+- Đã sửa: trò chơi tự host khi tải một bản lưu khác không còn báo thời gian ở menu là máy chủ bị đơ.
 
 Changelog 1.6.0.0:
 - Bộ lọc từ ngữ thô tục đã chuyển sang mod riêng, FS25_NoProfanityFilter. Hãy cài mod đó để trò chuyện, tên và biển số không bị lọc.
