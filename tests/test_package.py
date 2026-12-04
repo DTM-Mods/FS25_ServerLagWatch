@@ -131,6 +131,8 @@ def unloading_stops_watching():
     deliver(server, player, "ServerSaveEvent.new(true)", "ServerSaveEvent")
     player.run("ServerLagWatch:deleteMap(); clearDrawn(); ServerLagWatch:draw()")
     check(player.ev("#drawn") == 0, "PKG-013 both screen messages are gone")
+    check(player.ev("ServerLagWatch.lagSilentSince == nil and ServerLagWatch.lagAnsweredAfter == nil"),
+          "PKG-013 LAG-006 and so is the silence the lag message measured")
     player.update(16, real=10)
     player.run("clearDrawn(); ServerLagWatch:draw()")
     check(player.ev("#drawn") == 0, "PKG-013 the last heartbeat is forgotten, so no lag message follows")

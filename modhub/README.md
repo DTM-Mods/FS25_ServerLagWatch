@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Server Lag Watch |
 | Title German | Server Lag Watch |
 | Title French | Server Lag Watch |
-| Version | `1` `6` `0` `0` |
+| Version | `1` `6` `0` `2` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |
@@ -49,6 +49,14 @@ When the server stops answering for 3 seconds, every player sees big red "SERVER
 
 Apart from that it changes nothing in the game, it only measures and reports.
 
+Changelog 1.6.0.2:
+- Fixed: a freeze of exactly a quarter of a second no longer counts; only longer ones do, as the description says.
+- Fixed: the log line "Server answering again after X s" now gives how long the server really was silent.
+- Fixed: a self-hosted game that loads another savegame no longer times the scripts twice and always notifies its first freeze.
+
+Changelog 1.6.0.1:
+- Fixed: a self-hosted game that loads another savegame no longer reports the time spent in the menus as a server freeze.
+
 Changelog 1.6.0.0:
 - The profanity filter moved to its own mod, FS25_NoProfanityFilter. Install that one to keep chat, names and license plates unfiltered.
 
@@ -72,6 +80,14 @@ Jedes Mal, wenn der Server das Spiel speichert, sieht jeder Spieler große rote 
 Wenn der Server 3 Sekunden lang nicht antwortet, sieht jeder Spieler große rote Buchstaben "SERVER LAG WATCH" in der Mitte des Bildschirms, bis er wieder antwortet.
 
 Abgesehen davon ändert er nichts am Spiel, er misst nur und meldet.
+
+Changelog 1.6.0.2:
+- Behoben: Ein Hänger von genau einer Viertelsekunde zählt nicht mehr, nur längere, wie in der Beschreibung.
+- Behoben: Die Log-Zeile "Server answering again after X s" nennt jetzt, wie lange der Server wirklich still war.
+- Behoben: Ein selbst gehostetes Spiel, das einen weiteren Spielstand lädt, misst die Skripte nicht mehr doppelt und meldet seinen ersten Hänger immer.
+
+Changelog 1.6.0.1:
+- Behoben: Ein selbst gehostetes Spiel, das einen weiteren Spielstand lädt, meldet die Zeit in den Menüs nicht mehr als Server-Hänger.
 
 Changelog 1.6.0.0:
 - Der Schimpfwortfilter ist in einen eigenen Mod umgezogen, FS25_NoProfanityFilter. Diesen installieren, damit Chat, Namen und Kennzeichen weiter ungefiltert bleiben.
@@ -97,6 +113,14 @@ Quand le serveur ne répond plus pendant 3 secondes, chaque joueur voit de grand
 
 À part ça, il ne change rien au jeu, il mesure et signale seulement.
 
+Changelog 1.6.0.2:
+- Corrigé : un gel d'exactement un quart de seconde ne compte plus, seulement les plus longs, comme le dit la description.
+- Corrigé : la ligne de journal "Server answering again after X s" donne maintenant combien de temps le serveur est vraiment resté muet.
+- Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne mesure plus les scripts deux fois et signale toujours son premier gel.
+
+Changelog 1.6.0.1:
+- Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne signale plus le temps passé dans les menus comme un gel du serveur.
+
 Changelog 1.6.0.0:
 - Le filtre de grossièretés a déménagé dans son propre mod, FS25_NoProfanityFilter. Installe-le pour garder le chat, les noms et les plaques non filtrés.
 
@@ -112,5 +136,4 @@ Upload the three in [`screenshots/`](screenshots/) (1600x900, unedited in-game s
 ## Before uploading
 
 - The icon was upscaled from 256 px; a native 512 px icon would look sharper on ModHub.
-- The mod turns off the game's profanity filter for chat, names and license plates. GIANTS may reject a mod that switches off this filter; owner's decision whether to keep that part in a ModHub version.
 - The description and the on-screen messages are in all 27 game languages (modDesc and `translations/`). The title stays "Server Lag Watch" in every language, as do the big "SERVER LAG WATCH" letters (the mod's name).

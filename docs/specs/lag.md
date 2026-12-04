@@ -12,6 +12,9 @@ heartbeats come back.
 - **LAG-003** When no heartbeat has arrived for 3,000 ms, the player shows the "SERVER LAG WATCH" letters and logs
   `[ServerLagWatch] No word from the server for X s` once.
 - **LAG-004** Once heartbeats arrive again, the letters come down, but not before they showed for 2,000 ms; the log
-  says `[ServerLagWatch] Server answering again after X s`, X being the time they showed plus the 3 s of waiting.
+  then says `[ServerLagWatch] Server answering again after X s` (X: LAG-006).
 - **LAG-005** There are no lag letters before the first heartbeat has arrived, and never on the server or the host
   of a self-hosted game.
+- **LAG-006** X in `Server answering again after X s` is the real time from the last heartbeat before the silence to
+  the first heartbeat after it, with one decimal: neither the 2,000 ms the letters stay up at least (LAG-004) nor a
+  slow frame of the player's own game when the letters went up adds to it.

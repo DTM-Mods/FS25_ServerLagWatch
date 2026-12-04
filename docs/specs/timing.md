@@ -8,6 +8,8 @@ took the most. The timers change nothing else: every timed function still runs w
 - **TIME-001** Every call of SpecializationUtil.raiseEvent with listeners for the event runs each listener's
   function once, in the listeners' order, with the object and the event's arguments, and times each one; an event
   without listeners goes to the game's own raiseEvent unchanged.
+- **TIME-004** The timer goes on SpecializationUtil.raiseEvent once per game session, however often a map is loaded,
+  so a self-hosted game that loads another savegame doesn't stack a second timer on it.
 - **TIME-002** Each specialization and event has its own total: two specializations listening to one event, or one
   specialization's two events, are counted apart; one specialization's event on several objects is one total.
 - **TIME-003** Such a total is named `vehicle/placeable Class:event (object) - owner`, where object is the
@@ -31,6 +33,8 @@ took the most. The timers change nothing else: every timed function still runs w
 - **TIME-020** For every loaded mod except this one, every table in the mod's environment that has its own update
   function and its own loadMap or deleteMap (a mod event listener) gets its update timed, once per table, named
   `mod <ModName>: <name in the environment>:update`. loadMap logs how many it timed (PKG-012).
+- **TIME-021** A map loaded later in the same session doesn't time a mod's update again (no timer inside a timer);
+  its loadMap log still counts every mod update script that is timed (PKG-012).
 
 ## Updateables and managers
 - **TIME-030** Every updateable of the mission is timed: the entry's `object` when it has one, otherwise the entry
@@ -43,15 +47,17 @@ took the most. The timers change nothing else: every timed function still runs w
   g_farmManager, g_fieldManager, g_farmlandManager, g_npcManager, g_soundManager, g_animationManager,
   g_effectManager, g_achievementManager, g_collectiblesManager), each one that exists and has an update function is
   timed. The mission itself and the mod's own table are never timed, an object without an update is left alone,
-  and no object is timed twice here. Another mod's event listener (TIME-020) that is also an updateable gets both
-  timers, one inside the other, so its time counts once (TIME-040) under the mod listener's name. When the game has
-  no mission at map load, no updateable, system or manager is timed.
+  and no object is timed twice here (another mod's event listener: TIME-034). When the game has no mission at map
+  load, no updateable, system or manager is timed.
 - **TIME-032** A timed object runs its own update, or, when it has none of its own, its class's update looked up
   at each call (a later hook on the class still runs), with the same arguments.
 - **TIME-033** Such a total is named `<source>: <Class>:update`. The source is `mod <ModName>` when the update
   function's file lies in a mods folder (without `.zip`), `base game` when the file is in the game's dataS, and
   `base game?` otherwise, also when the game has no debug library to tell the file. The class is the name ClassUtil gives the object, else the global name of its class
   table, else where it was found (`updateable`, `mission.<system>`, the manager's global name).
+- **TIME-034** Another mod's event listener (TIME-020) that is also an updateable, now or added later, keeps only
+  its mod listener's timer: it is not timed again as an updateable nor counted among the updateables/managers, and
+  its time counts once under the mod listener's name.
 
 ## Frame totals
 - **TIME-040** A timed call adds its own time, its time less the timed calls inside it, to its script's total for

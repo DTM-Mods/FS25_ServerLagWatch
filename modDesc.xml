@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.6.0.1</version>
+    <version>1.6.0.2</version>
 
     <title>
         <en>Server Lag Watch</en>
@@ -21,6 +21,11 @@ Every time the server saves the game, every player sees big red "SERVER SAVE" le
 When the server stops answering for 3 seconds, every player sees big red "SERVER LAG WATCH" letters in the middle of the screen until it answers again.
 
 Apart from that it changes nothing in the game, it only measures and reports.
+
+Changelog 1.6.0.2:
+- Fixed: a freeze of exactly a quarter of a second no longer counts; only longer ones do, as the description says.
+- Fixed: the log line "Server answering again after X s" now gives how long the server really was silent.
+- Fixed: a self-hosted game that loads another savegame no longer times the scripts twice and always notifies its first freeze.
 
 Changelog 1.6.0.1:
 - Fixed: a self-hosted game that loads another savegame no longer reports the time spent in the menus as a server freeze.
@@ -45,6 +50,11 @@ Wenn der Server 3 Sekunden lang nicht antwortet, sieht jeder Spieler große rote
 
 Abgesehen davon ändert er nichts am Spiel, er misst nur und meldet.
 
+Changelog 1.6.0.2:
+- Behoben: Ein Hänger von genau einer Viertelsekunde zählt nicht mehr, nur längere, wie in der Beschreibung.
+- Behoben: Die Log-Zeile "Server answering again after X s" nennt jetzt, wie lange der Server wirklich still war.
+- Behoben: Ein selbst gehostetes Spiel, das einen weiteren Spielstand lädt, misst die Skripte nicht mehr doppelt und meldet seinen ersten Hänger immer.
+
 Changelog 1.6.0.1:
 - Behoben: Ein selbst gehostetes Spiel, das einen weiteren Spielstand lädt, meldet die Zeit in den Menüs nicht mehr als Server-Hänger.
 
@@ -67,6 +77,11 @@ Chaque fois que le serveur sauvegarde la partie, chaque joueur voit de grandes l
 Quand le serveur ne répond plus pendant 3 secondes, chaque joueur voit de grandes lettres rouges "SERVER LAG WATCH" au milieu de l'écran jusqu'à ce qu'il réponde à nouveau.
 
 À part ça, il ne change rien au jeu, il mesure et signale seulement.
+
+Changelog 1.6.0.2:
+- Corrigé : un gel d'exactement un quart de seconde ne compte plus, seulement les plus longs, comme le dit la description.
+- Corrigé : la ligne de journal "Server answering again after X s" donne maintenant combien de temps le serveur est vraiment resté muet.
+- Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne mesure plus les scripts deux fois et signale toujours son premier gel.
 
 Changelog 1.6.0.1:
 - Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne signale plus le temps passé dans les menus comme un gel du serveur.
@@ -91,6 +106,11 @@ Quand le serveur ne répond plus pendant 3 secondes, chaque joueur voit de grand
 
 À part ça, il ne change rien au jeu, il mesure et signale seulement.
 
+Changelog 1.6.0.2:
+- Corrigé : un gel d'exactement un quart de seconde ne compte plus, seulement les plus longs, comme le dit la description.
+- Corrigé : la ligne de journal "Server answering again after X s" donne maintenant combien de temps le serveur est vraiment resté muet.
+- Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne mesure plus les scripts deux fois et signale toujours son premier gel.
+
 Changelog 1.6.0.1:
 - Corrigé : une partie hébergée chez soi qui charge une autre sauvegarde ne signale plus le temps passé dans les menus comme un gel du serveur.
 
@@ -113,6 +133,11 @@ Cada vez que el servidor guarda la partida, cada jugador ve grandes letras rojas
 Cuando el servidor deja de responder durante 3 segundos, cada jugador ve grandes letras rojas "SERVER LAG WATCH" en el centro de la pantalla hasta que vuelve a responder.
 
 Aparte de eso no cambia nada del juego, solo mide e informa.
+
+Changelog 1.6.0.2:
+- Corregido: una congelación de exactamente un cuarto de segundo ya no cuenta, solo las más largas, como dice la descripción.
+- Corregido: la línea del registro "Server answering again after X s" ahora indica cuánto tiempo estuvo el servidor realmente en silencio.
+- Corregido: una partida alojada por ti que carga otra partida guardada ya no mide los scripts dos veces y siempre avisa de su primera congelación.
 
 Changelog 1.6.0.1:
 - Corregido: una partida alojada por ti que carga otra partida guardada ya no informa del tiempo en los menús como una congelación del servidor.
@@ -137,6 +162,11 @@ Cuando el servidor deja de responder durante 3 segundos, cada jugador ve grandes
 
 Aparte de eso no cambia nada del juego, solo mide e informa.
 
+Changelog 1.6.0.2:
+- Corregido: un congelamiento de exactamente un cuarto de segundo ya no cuenta, solo los más largos, como dice la descripción.
+- Corregido: la línea del registro "Server answering again after X s" ahora indica cuánto tiempo estuvo el servidor realmente en silencio.
+- Corregido: una partida alojada por ti que carga otra partida guardada ya no mide los scripts dos veces y siempre avisa de su primer congelamiento.
+
 Changelog 1.6.0.1:
 - Corregido: una partida alojada por ti que carga otra partida guardada ya no reporta el tiempo en los menús como un congelamiento del servidor.
 
@@ -159,6 +189,11 @@ Ogni volta che il server salva la partita, ogni giocatore vede grandi lettere ro
 Quando il server smette di rispondere per 3 secondi, ogni giocatore vede grandi lettere rosse "SERVER LAG WATCH" al centro dello schermo finché non risponde di nuovo.
 
 A parte questo non cambia nulla nel gioco, misura e segnala soltanto.
+
+Changelog 1.6.0.2:
+- Corretto: un blocco di esattamente un quarto di secondo non conta più, solo quelli più lunghi, come dice la descrizione.
+- Corretto: la riga del log "Server answering again after X s" ora indica per quanto tempo il server è rimasto davvero in silenzio.
+- Corretto: una partita ospitata in proprio che carica un altro salvataggio non misura più gli script due volte e segnala sempre il suo primo blocco.
 
 Changelog 1.6.0.1:
 - Corretto: una partita ospitata in proprio che carica un altro salvataggio non segnala più il tempo passato nei menu come un blocco del server.
@@ -183,6 +218,11 @@ Quando o servidor deixa de responder durante 3 segundos, cada jogador vê grande
 
 Fora isso não muda nada no jogo, só mede e informa.
 
+Changelog 1.6.0.2:
+- Corrigido: um congelamento de exatamente um quarto de segundo já não conta, só os mais longos, como diz a descrição.
+- Corrigido: a linha do registo "Server answering again after X s" indica agora quanto tempo o servidor esteve realmente em silêncio.
+- Corrigido: um jogo alojado por ti que carrega outro jogo guardado já não mede os scripts duas vezes e indica sempre o seu primeiro congelamento.
+
 Changelog 1.6.0.1:
 - Corrigido: um jogo alojado por ti que carrega outro jogo guardado já não indica o tempo passado nos menus como um congelamento do servidor.
 
@@ -205,6 +245,11 @@ Toda vez que o servidor salva o jogo, cada jogador vê grandes letras vermelhas 
 Quando o servidor para de responder por 3 segundos, cada jogador vê grandes letras vermelhas "SERVER LAG WATCH" no meio da tela até ele responder de novo.
 
 Fora isso não muda nada no jogo, só mede e informa.
+
+Changelog 1.6.0.2:
+- Corrigido: um travamento de exatamente um quarto de segundo não conta mais, só os mais longos, como diz a descrição.
+- Corrigido: a linha do log "Server answering again after X s" agora informa quanto tempo o servidor ficou realmente em silêncio.
+- Corrigido: um jogo hospedado por você que carrega outro jogo salvo não mede mais os scripts duas vezes e sempre avisa o primeiro travamento.
 
 Changelog 1.6.0.1:
 - Corrigido: um jogo hospedado por você que carrega outro jogo salvo não informa mais o tempo nos menus como um congelamento do servidor.
@@ -229,6 +274,11 @@ Als de server 3 seconden niet antwoordt, ziet elke speler grote rode letters "SE
 
 Verder verandert hij niets aan het spel, hij meet en meldt alleen.
 
+Changelog 1.6.0.2:
+- Opgelost: een bevriezing van precies een kwart seconde telt niet meer mee, alleen langere, zoals de beschrijving zegt.
+- Opgelost: de logregel "Server answering again after X s" geeft nu aan hoe lang de server echt stil was.
+- Opgelost: een zelf gehost spel dat een andere savegame laadt, meet de scripts niet meer dubbel en meldt zijn eerste bevriezing altijd.
+
 Changelog 1.6.0.1:
 - Opgelost: een zelf gehost spel dat een andere savegame laadt, meldt de tijd in de menu's niet meer als een serverbevriezing.
 
@@ -251,6 +301,11 @@ Za każdym razem, gdy serwer zapisuje grę, każdy gracz widzi duże czerwone li
 Gdy serwer nie odpowiada przez 3 sekundy, każdy gracz widzi duże czerwone litery "SERVER LAG WATCH" na środku ekranu, aż serwer znów odpowie.
 
 Poza tym niczego w grze nie zmienia, tylko mierzy i zgłasza.
+
+Changelog 1.6.0.2:
+- Naprawiono: zawieszenie trwające dokładnie ćwierć sekundy już się nie liczy, tylko dłuższe, jak mówi opis.
+- Naprawiono: wiersz logu "Server answering again after X s" podaje teraz, jak długo serwer naprawdę milczał.
+- Naprawiono: gra hostowana samodzielnie, która wczytuje inny zapis, nie mierzy już skryptów podwójnie i zawsze zgłasza swoje pierwsze zawieszenie.
 
 Changelog 1.6.0.1:
 - Naprawiono: gra hostowana samodzielnie, która wczytuje inny zapis, nie zgłasza już czasu spędzonego w menu jako zawieszenia serwera.
@@ -275,6 +330,11 @@ Když server 3 sekundy neodpovídá, vidí každý hráč uprostřed obrazovky v
 
 Jinak ve hře nic nemění, jen měří a hlásí.
 
+Changelog 1.6.0.2:
+- Opraveno: zamrznutí trvající přesně čtvrt sekundy se už nepočítá, jen delší, jak říká popis.
+- Opraveno: řádek logu "Server answering again after X s" teď udává, jak dlouho server opravdu mlčel.
+- Opraveno: hra hostovaná u sebe, která načte jinou uloženou hru, už neměří skripty dvakrát a vždy ohlásí své první zamrznutí.
+
 Changelog 1.6.0.1:
 - Opraveno: hra hostovaná u sebe, která načte jinou uloženou hru, už nehlásí čas strávený v menu jako zamrznutí serveru.
 
@@ -297,6 +357,11 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 Когда сервер не отвечает 3 секунды, каждый игрок видит большие красные буквы "SERVER LAG WATCH" посреди экрана, пока сервер снова не ответит.
 
 В остальном он ничего в игре не меняет, только измеряет и сообщает.
+
+Changelog 1.6.0.2:
+- Исправлено: зависание ровно в четверть секунды больше не считается, только более долгие, как сказано в описании.
+- Исправлено: строка лога "Server answering again after X s" теперь показывает, сколько сервер на самом деле молчал.
+- Исправлено: игра на собственном сервере, загружающая другое сохранение, больше не измеряет скрипты дважды и всегда сообщает о первом зависании.
 
 Changelog 1.6.0.1:
 - Исправлено: игра на собственном сервере, загружающая другое сохранение, больше не сообщает время в меню как зависание сервера.
@@ -321,6 +386,11 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 
 Інакше він нічого в грі не змінює, лише вимірює й повідомляє.
 
+Changelog 1.6.0.2:
+- Виправлено: зависання рівно в чверть секунди більше не враховується, лише довші, як сказано в описі.
+- Виправлено: рядок логу "Server answering again after X s" тепер показує, скільки сервер насправді мовчав.
+- Виправлено: гра на власному сервері, що завантажує інше збереження, більше не вимірює скрипти двічі й завжди повідомляє про перше зависання.
+
 Changelog 1.6.0.1:
 - Виправлено: гра на власному сервері, що завантажує інше збереження, більше не повідомляє час у меню як зависання сервера.
 
@@ -343,6 +413,11 @@ Minden alkalommal, amikor a szerver menti a játékot, minden játékos nagy pir
 Ha a szerver 3 másodpercig nem válaszol, minden játékos nagy piros "SERVER LAG WATCH" betűket lát a képernyő közepén, amíg újra nem válaszol.
 
 Ezen kívül semmit nem változtat a játékon, csak mér és jelez.
+
+Changelog 1.6.0.2:
+- Javítva: a pontosan negyed másodperces fagyás már nem számít, csak a hosszabbak, ahogy a leírás mondja.
+- Javítva: a "Server answering again after X s" naplósor most azt adja meg, mennyi ideig hallgatott valóban a szerver.
+- Javítva: a saját gépen hosztolt játék egy másik mentés betöltése után már nem méri kétszer a szkripteket, és az első fagyást mindig jelenti.
 
 Changelog 1.6.0.1:
 - Javítva: a saját gépen hosztolt játék egy másik mentés betöltésekor már nem jelenti a menükben töltött időt szerverfagyásként.
@@ -367,6 +442,11 @@ Când serverul nu mai răspunde timp de 3 secunde, fiecare jucător vede litere 
 
 În rest nu schimbă nimic în joc, doar măsoară și raportează.
 
+Changelog 1.6.0.2:
+- Remediat: o înghețare de exact un sfert de secundă nu mai contează, doar cele mai lungi, cum spune descrierea.
+- Remediat: rândul de jurnal "Server answering again after X s" arată acum cât timp a tăcut cu adevărat serverul.
+- Remediat: un joc găzduit de tine care încarcă altă salvare nu mai măsoară scripturile de două ori și anunță mereu prima înghețare.
+
 Changelog 1.6.0.1:
 - Remediat: un joc găzduit de tine care încarcă altă salvare nu mai raportează timpul petrecut în meniuri ca o înghețare a serverului.
 
@@ -389,6 +469,11 @@ Sunucu oyunu her kaydettiğinde, kayıt bitene kadar her oyuncu ekranın ortası
 Sunucu 3 saniye yanıt vermezse, yeniden yanıt verene kadar her oyuncu ekranın ortasında büyük kırmızı "SERVER LAG WATCH" harfleri görür.
 
 Bunun dışında oyunda hiçbir şeyi değiştirmez, yalnızca ölçer ve bildirir.
+
+Changelog 1.6.0.2:
+- Düzeltildi: tam çeyrek saniyelik bir donma artık sayılmıyor, açıklamada dendiği gibi yalnızca daha uzun olanlar.
+- Düzeltildi: "Server answering again after X s" günlük satırı artık sunucunun gerçekte ne kadar sessiz kaldığını gösteriyor.
+- Düzeltildi: kendi barındırdığın oyun başka bir kaydı yüklediğinde betikleri artık iki kez ölçmüyor ve ilk donmayı her zaman bildiriyor.
 
 Changelog 1.6.0.1:
 - Düzeltildi: kendi barındırdığın oyun başka bir kaydı yüklediğinde menülerde geçen süreyi artık sunucu donması olarak bildirmiyor.
@@ -413,6 +498,11 @@ Når serveren ikke svarer i 3 sekunder, ser hver spiller store røde bogstaver "
 
 Ud over det ændrer den intet i spillet, den måler og melder kun.
 
+Changelog 1.6.0.2:
+- Rettet: en frysning på præcis et kvart sekund tæller ikke længere, kun længere, som beskrivelsen siger.
+- Rettet: loglinjen "Server answering again after X s" viser nu, hvor længe serveren virkelig var tavs.
+- Rettet: et selvhostet spil, der indlæser et andet gemt spil, måler ikke længere scripts to gange og melder altid sin første frysning.
+
 Changelog 1.6.0.1:
 - Rettet: et selvhostet spil, der indlæser et andet gemt spil, melder ikke længere tiden i menuerne som en serverfrysning.
 
@@ -435,6 +525,11 @@ Varje gång servern sparar spelet ser varje spelare stora röda bokstäver "SERV
 När servern inte svarar på 3 sekunder ser varje spelare stora röda bokstäver "SERVER LAG WATCH" mitt på skärmen tills den svarar igen.
 
 Utöver det ändrar den ingenting i spelet, den bara mäter och rapporterar.
+
+Changelog 1.6.0.2:
+- Åtgärdat: en frysning på exakt en kvarts sekund räknas inte längre, bara längre, som beskrivningen säger.
+- Åtgärdat: loggraden "Server answering again after X s" visar nu hur länge servern verkligen var tyst.
+- Åtgärdat: ett självhostat spel som läser in ett annat sparat spel mäter inte längre skripten två gånger och meddelar alltid sin första frysning.
 
 Changelog 1.6.0.1:
 - Åtgärdat: ett självhostat spel som läser in ett annat sparat spel rapporterar inte längre tiden i menyerna som en serverfrysning.
@@ -459,6 +554,11 @@ Når serveren ikke svarer på 3 sekunder, ser hver spiller store røde bokstaver
 
 Utover det endrer den ingenting i spillet, den bare måler og melder.
 
+Changelog 1.6.0.2:
+- Rettet: en frysing på nøyaktig et kvart sekund teller ikke lenger, bare lengre, slik beskrivelsen sier.
+- Rettet: logglinjen "Server answering again after X s" viser nå hvor lenge serveren virkelig var stille.
+- Rettet: et selvhostet spill som laster inn et annet lagret spill, måler ikke lenger skriptene to ganger og melder alltid sin første frysing.
+
 Changelog 1.6.0.1:
 - Rettet: et selvhostet spill som laster inn et annet lagret spill, melder ikke lenger tiden i menyene som en serverfrysning.
 
@@ -481,6 +581,11 @@ Aina kun palvelin tallentaa pelin, jokainen pelaaja näkee isot punaiset kirjaim
 Kun palvelin ei vastaa 3 sekuntiin, jokainen pelaaja näkee isot punaiset kirjaimet "SERVER LAG WATCH" keskellä ruutua, kunnes se vastaa taas.
 
 Muuten se ei muuta pelissä mitään, se vain mittaa ja ilmoittaa.
+
+Changelog 1.6.0.2:
+- Korjattu: tasan neljänneksen sekunnin jumi ei enää laske, vain pidemmät, kuten kuvauksessa sanotaan.
+- Korjattu: lokirivi "Server answering again after X s" kertoo nyt, kuinka kauan palvelin todella oli hiljaa.
+- Korjattu: itse isännöity peli, joka lataa toisen tallennuksen, ei enää mittaa skriptejä kahdesti ja ilmoittaa aina ensimmäisestä jumistaan.
 
 Changelog 1.6.0.1:
 - Korjattu: itse isännöity peli, joka lataa toisen tallennuksen, ei enää ilmoita valikoissa kulunutta aikaa palvelimen jäätymiseksi.
@@ -505,6 +610,11 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 
 それ以外はゲームを何も変えず、計測して知らせるだけです。
 
+Changelog 1.6.0.2:
+- 修正: ちょうど0.25秒の停止はカウントされなくなりました。説明どおり、それより長い停止だけが対象です。
+- 修正: ログの"Server answering again after X s"が、サーバーが実際に応答しなかった時間を示すようになりました。
+- 修正: 自分でホストしたゲームで別のセーブデータを読み込んでも、スクリプトを二重に計測しなくなり、最初の停止も必ず通知されます。
+
 Changelog 1.6.0.1:
 - 修正: 自分でホストしたゲームで別のセーブデータを読み込んだとき、メニューにいた時間がサーバーのフリーズとして報告されなくなりました。
 
@@ -527,6 +637,11 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 서버가 3초 동안 응답하지 않으면 다시 응답할 때까지 모든 플레이어의 화면 가운데에 크고 빨간 글자 "SERVER LAG WATCH"가 표시됩니다.
 
 채팅, 이름, 번호판에 입력한 그대로 표시됩니다. 그 밖에는 게임에서 아무것도 바꾸지 않고 측정하고 알리기만 합니다.
+
+Changelog 1.6.0.2:
+- 수정: 정확히 0.25초인 멈춤은 더 이상 세지 않습니다. 설명대로 그보다 긴 멈춤만 셉니다.
+- 수정: 로그 줄 "Server answering again after X s"가 이제 서버가 실제로 응답하지 않은 시간을 보여 줍니다.
+- 수정: 직접 호스팅한 게임에서 다른 저장 파일을 불러와도 스크립트를 두 번 측정하지 않으며, 첫 멈춤도 항상 알립니다.
 
 Changelog 1.6.0.1:
 - 수정: 직접 호스팅한 게임에서 다른 저장 파일을 불러올 때 메뉴에 있던 시간이 더 이상 서버 멈춤으로 보고되지 않습니다.
@@ -551,6 +666,11 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 
 除此之外它不改变游戏中的任何东西，只负责测量和报告。
 
+Changelog 1.6.0.2:
+- 修复：恰好四分之一秒的卡顿不再计入，只计入更长的卡顿，与说明一致。
+- 修复：日志行"Server answering again after X s"现在显示服务器实际无响应的时长。
+- 修复：自建主机的游戏读取另一个存档后，不再重复计时脚本，并且总会通知第一次卡顿。
+
 Changelog 1.6.0.1:
 - 修复：自建主机的游戏读取另一个存档时，不再把在菜单中度过的时间报告为服务器卡顿。
 
@@ -573,6 +693,11 @@ GitHub: https://github.com/DTM-Mods/FS25_ServerLagWatch
 當伺服器 3 秒沒有回應時，每位玩家都會在螢幕中央看到紅色大字"SERVER LAG WATCH"，直到伺服器恢復回應。
 
 除此之外它不改變遊戲中的任何東西，只負責測量和回報。
+
+Changelog 1.6.0.2:
+- 修正：恰好四分之一秒的卡頓不再計入，只計入更長的卡頓，與說明一致。
+- 修正：日誌行"Server answering again after X s"現在顯示伺服器實際沒有回應的時間。
+- 修正：自架主機的遊戲讀取另一個存檔後，不再重複計時腳本，並且一定會通知第一次卡頓。
 
 Changelog 1.6.0.1:
 - 修正：自架主機的遊戲讀取另一個存檔時，不再把在選單中度過的時間回報為伺服器卡頓。
@@ -597,6 +722,11 @@ Jika server tidak menjawab selama 3 detik, setiap pemain melihat huruf merah bes
 
 Selain itu, mod ini tidak mengubah apa pun di game, hanya mengukur dan melaporkan.
 
+Changelog 1.6.0.2:
+- Diperbaiki: pembekuan tepat seperempat detik tidak lagi dihitung, hanya yang lebih lama, sesuai deskripsi.
+- Diperbaiki: baris log "Server answering again after X s" kini menunjukkan berapa lama server benar-benar diam.
+- Diperbaiki: game yang di-host sendiri dan memuat savegame lain tidak lagi mengukur skrip dua kali dan selalu memberi tahu pembekuan pertamanya.
+
 Changelog 1.6.0.1:
 - Diperbaiki: game yang di-host sendiri dan memuat savegame lain tidak lagi melaporkan waktu di menu sebagai server macet.
 
@@ -619,6 +749,11 @@ Mỗi lần máy chủ lưu game, mọi người chơi thấy chữ đỏ lớn 
 Khi máy chủ không phản hồi trong 3 giây, mọi người chơi thấy chữ đỏ lớn "SERVER LAG WATCH" giữa màn hình cho đến khi nó phản hồi lại.
 
 Ngoài ra mod không thay đổi gì trong game, chỉ đo và báo cáo.
+
+Changelog 1.6.0.2:
+- Đã sửa: lần đứng đúng một phần tư giây không còn được tính, chỉ những lần lâu hơn, như mô tả.
+- Đã sửa: dòng nhật ký "Server answering again after X s" giờ cho biết máy chủ thật sự im lặng bao lâu.
+- Đã sửa: trò chơi tự host khi tải một bản lưu khác không còn đo script hai lần và luôn thông báo lần đứng đầu tiên.
 
 Changelog 1.6.0.1:
 - Đã sửa: trò chơi tự host khi tải một bản lưu khác không còn báo thời gian ở menu là máy chủ bị đơ.

@@ -20,16 +20,16 @@
 ServerLagWatch = {}
 ServerLagWatch.modName = g_currentModName
 
-ServerLagWatch.FREEZE_MS = 250          -- a server frame longer than this counts as a freeze
-ServerLagWatch.SLOW_CALL_MS = 40        -- single script calls slower than this are remembered
-ServerLagWatch.BIG_ALLOC_KB = 100000    -- single script calls adding more than ~100 MB are logged
+ServerLagWatch.FREEZE_MS = 250          -- a server frame longer than this counts as a freeze (exactly 250 ms is none)
+ServerLagWatch.SLOW_CALL_MS = 40        -- single script calls this slow or slower are remembered
+ServerLagWatch.BIG_ALLOC_KB = 100000    -- single script calls adding this much (~100 MB) or more are logged
 ServerLagWatch.NOTIFY_COOLDOWN_MS = 10000
 ServerLagWatch.MEMORY_LOG_MS = 60000
 
 ServerLagWatch.SAVE_TEXT_SIZE = 0.1         -- share of the screen height; capitals ~1 inch tall on a 27" 1440p screen
 ServerLagWatch.SAVE_QUIET_MS = 2000         -- a save is done once no save step ran for this long
 ServerLagWatch.SAVE_MAX_MS = 300000         -- the server ends the message after this, whatever happens
-ServerLagWatch.SAVE_BLOCKING_MS = 250       -- a save call that takes longer than this froze the server
+ServerLagWatch.SAVE_BLOCKING_MS = 250       -- a save call that takes this long or longer froze the server
 ServerLagWatch.SAVE_DELAY_MS = 500          -- blocking saves start this much later so the message reaches players first
 ServerLagWatch.SAVE_MIN_SHOW_MS = 2000      -- players see the message at least this long
 ServerLagWatch.SAVE_SCREEN_TIMEOUT_MS = 600000 -- players drop the message if the "done" never arrives
@@ -59,6 +59,8 @@ ServerLagWatch.lastUpdateClock = nil    -- server: real time of the last update 
 ServerLagWatch.lastHeartbeatSent = 0    -- server
 ServerLagWatch.lastHeartbeat = nil      -- player: real time the last heartbeat arrived (nil = none yet)
 ServerLagWatch.lagShownAt = nil         -- player: real time the lag message went up (nil = not shown)
+ServerLagWatch.lagSilentSince = nil     -- player: arrival time of the last heartbeat before the silence
+ServerLagWatch.lagAnsweredAfter = nil   -- player: seconds from that heartbeat to the first one after the silence
 
 ---------------------------------------------------------------------------------------------
 -- Texts
@@ -303,6 +305,11 @@ end
 
 --- Times every vehicle and placeable specialization call.
 function ServerLagWatch.installSpecializationHook()
+    -- game classes outlive a savegame; the hook looks ServerLagWatch up by name, so once is enough
+    if SpecializationUtil.slwRaiseEventHooked then
+        return
+    end
+    SpecializationUtil.slwRaiseEventHooked = true
     local originalRaiseEvent = SpecializationUtil.raiseEvent
     local entries = setmetatable({}, {__mode = "k"})   -- spec -> eventName -> entry
 
@@ -359,19 +366,26 @@ function ServerLagWatch.describeSpecCall(className, eventName, object)
     return name
 end
 
---- Times every mod's own update() (mod event listeners found in each mod's globals).
+--- Times every mod's own update() (mod event listeners found in each mod's globals). Returns how
+-- many are timed, those timed at an earlier map load of this session included (never timed twice).
 function ServerLagWatch.installModListenerHooks()
-    local wrapped = {}
+    local seen = {}
     local count = 0
 
     for modName, _ in pairs(g_modIsLoaded) do
         local env = _G[modName]
         if type(env) == "table" and modName ~= ServerLagWatch.modName then
             for key, value in pairs(env) do
-                if type(value) == "table" and not wrapped[value] then
+                if type(value) == "table" and not seen[value] and ServerLagWatch.listenerTables[value] then
+                    seen[value] = true
+                    count = count + 1
+                elseif type(value) == "table" and not seen[value] and not ServerLagWatch.wrappedObjects[value] then
                     local update = rawget(value, "update")
                     if type(update) == "function" and (rawget(value, "loadMap") ~= nil or rawget(value, "deleteMap") ~= nil) then
-                        wrapped[value] = true
+                        seen[value] = true
+                        ServerLagWatch.listenerTables[value] = true
+                        -- also an updateable? it keeps this timer only (wrapUpdate skips it)
+                        ServerLagWatch.wrappedObjects[value] = true
                         local entry = newEntry(tok("slw_mod", modName) .. ": " .. tostring(key) .. ":update")
                         value.update = function(...)
                             timed(entry, update, ...)
@@ -397,6 +411,7 @@ end
 ---------------------------------------------------------------------------------------------
 
 ServerLagWatch.wrappedObjects = setmetatable({}, {__mode = "k"})
+ServerLagWatch.listenerTables = setmetatable({}, {__mode = "k"}) -- other mods' event listeners with a timer
 ServerLagWatch.classNames = setmetatable({}, {__mode = "k"})
 
 -- managers and systems the mission may update each frame (whatever of these exists is timed)
@@ -842,10 +857,22 @@ function ServerLagWatch.updateLagMessage()
             ServerLagWatch.lagShownAt = now
             Logging.info("[ServerLagWatch] No word from the server for %.1f s", silentMs / 1000)
         end
-    elseif ServerLagWatch.lagShownAt ~= nil
-        and (now - ServerLagWatch.lagShownAt) * 1000 >= ServerLagWatch.SAVE_MIN_SHOW_MS then
-        Logging.info("[ServerLagWatch] Server answering again after %.1f s", now - ServerLagWatch.lagShownAt + ServerLagWatch.HEARTBEAT_TIMEOUT_MS / 1000)
-        ServerLagWatch.lagShownAt = nil
+        if ServerLagWatch.lagSilentSince == nil or ServerLagWatch.lagAnsweredAfter ~= nil then
+            -- a new silence (also one that starts again while the letters are still up)
+            ServerLagWatch.lagSilentSince = last
+            ServerLagWatch.lagAnsweredAfter = nil
+        end
+    elseif ServerLagWatch.lagShownAt ~= nil then
+        if ServerLagWatch.lagAnsweredAfter == nil then
+            -- the first heartbeat after the silence: how long the server really said nothing
+            ServerLagWatch.lagAnsweredAfter = last - (ServerLagWatch.lagSilentSince or last)
+        end
+        if (now - ServerLagWatch.lagShownAt) * 1000 >= ServerLagWatch.SAVE_MIN_SHOW_MS then
+            Logging.info("[ServerLagWatch] Server answering again after %.1f s", ServerLagWatch.lagAnsweredAfter)
+            ServerLagWatch.lagShownAt = nil
+            ServerLagWatch.lagSilentSince = nil
+            ServerLagWatch.lagAnsweredAfter = nil
+        end
     end
 end
 
@@ -898,8 +925,12 @@ function ServerLagWatch:deleteMap()
     self.saveShownAt = nil
     self.lastHeartbeat = nil
     self.lagShownAt = nil
+    self.lagSilentSince = nil
+    self.lagAnsweredAfter = nil
     -- the next map's first update must not measure the time spent in the menus and loading as a freeze
     self.lastUpdateClock = nil
+    -- the next map's first freeze is sent, whatever g_time did meanwhile
+    self.lastNotify = -math.huge
 end
 
 function ServerLagWatch:update(dt)
@@ -918,7 +949,7 @@ function ServerLagWatch:update(dt)
     self.lastUpdateClock = now
     self.updateHeartbeat(now)
 
-    if dt >= self.FREEZE_MS then
+    if dt > self.FREEZE_MS then
         local top = self.frameCulprit()
         local worst = self.worst
         local culprit = tok("slw_unknown")

@@ -5,14 +5,16 @@ from harness import check, deliver, new_game, test, translations
 # --- detecting a freeze -----------------------------------------------------------------------------------------
 
 @test
-def a_freeze_is_250_ms_or_more():
+def a_freeze_is_more_than_250_ms():
     game = new_game()
     game.update()
-    game.update(249)
-    check(game.freeze_line() is None, "FRZ-001 a 249 ms frame is no freeze")
     game.update(250)
-    check(game.freeze_line() == "[ServerLagWatch] SERVER FROZE for 250 ms. Slowest script: unknown. Watched scripts: 0 ms, outside: 250 ms",
-          f"FRZ-001 a 250 ms frame is a freeze: {game.freeze_line()}")
+    check(game.freeze_line() is None, "FRZ-003 a frame of exactly 250 ms is no freeze")
+    game.update(16, real=0.25)
+    check(game.freeze_line() is None, "FRZ-003 nor exactly 250 ms of real time")
+    game.update(251)
+    check(game.freeze_line() == "[ServerLagWatch] SERVER FROZE for 251 ms. Slowest script: unknown. Watched scripts: 0 ms, outside: 251 ms",
+          f"FRZ-003 a 251 ms frame is a freeze: {game.freeze_line()}")
 
 
 @test
@@ -21,9 +23,9 @@ def real_time_counts_when_dt_is_capped():
     game.update()
     game.update(16, real=0.5)
     check(game.freeze() is not None and game.freeze()[0] == 500,
-          f"FRZ-001 the game says 16 ms but 500 ms really passed: {game.freeze_line()}")
+          f"FRZ-003 the game says 16 ms but 500 ms really passed: {game.freeze_line()}")
     game.update(260, real=0.125)
-    check(game.freeze()[0] == 260, f"FRZ-001 the game's dt when it is the longer one: {game.freeze_line()}")
+    check(game.freeze()[0] == 260, f"FRZ-003 the game's dt when it is the longer one: {game.freeze_line()}")
 
 
 @test
@@ -143,6 +145,21 @@ def notification_at_most_every_10_seconds():
     game.update(300)
     check(game.ev("countBroadcasts(ServerLagEvent)") == 2, "FRZ-020 one 10,000 ms later is sent")
     check(game.ev("#notifications") == 0, "FRZ-021 a dedicated server shows no notification itself")
+
+
+@test
+def unloading_forgets_the_last_notification():
+    game = new_game()
+    game.update()
+    game.run("g_time = 50000")
+    game.update(300)
+    check(game.ev("countBroadcasts(ServerLagEvent)") == 1, "the freeze is sent")
+    game.run("ServerLagWatch:deleteMap(); g_time = 0; ServerLagWatch:loadMap('map')")
+    check(game.ev("ServerLagWatch.lastNotify == -math.huge"), "FRZ-023 PKG-013 unloading the map forgets the last notification")
+    game.update()
+    game.update(300)
+    check(game.ev("countBroadcasts(ServerLagEvent)") == 2,
+          "FRZ-023 the first freeze of the next map is sent, though g_time is less than 10,000 ms past the last one")
 
 
 @test

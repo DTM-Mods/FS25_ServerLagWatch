@@ -60,11 +60,42 @@ def lag_letters_come_down_when_heartbeats_return():
     check(lag_shown(player), "LAG-004 they stay up for at least 2,000 ms")
     player.update(16, real=1 / 1024)
     check(not lag_shown(player), "LAG-004 then they come down")
-    check(player.logged("[ServerLagWatch] Server answering again after 5.0 s") is not None,
-          f"LAG-004 the log says how long, the 3 s of waiting included: {player.logs()}")
+    check(player.logged("[ServerLagWatch] Server answering again after 3.5 s") is not None,
+          f"LAG-004 LAG-006 the log says how long the server said nothing, not how long the letters showed: {player.logs()}")
     heartbeat(server, player)
     player.update(16, real=2.5)
     check(not lag_shown(player), "LAG-004 heartbeats within 3 s keep them down")
+
+
+@test
+def answering_again_after_the_real_silence():
+    server = new_game()
+    player = new_game(server=False)
+    heartbeat(server, player)
+    player.update(16, real=5)  # the player's own game hitched: the letters go up 5 s after the last heartbeat
+    check(lag_shown(player), "the letters are up")
+    player.update(16, real=0.5)
+    heartbeat(server, player)  # the server answers 5.5 s after its last heartbeat
+    player.update(16, real=1)
+    heartbeat(server, player)
+    player.update(16, real=0.5)  # up for 2 s: the come-down time is not the answer time
+    check(not lag_shown(player), "the letters come down")
+    check(player.logged("[ServerLagWatch] Server answering again after 5.5 s") is not None,
+          f"LAG-006 from the last heartbeat before the silence to the first one after it: {player.logs()}")
+    player.run("clearLogs()")
+    heartbeat(server, player)
+    player.update(16, real=3)
+    check(lag_shown(player), "a second silence puts the letters up again")
+    player.update(16, real=1)
+    heartbeat(server, player)  # 4 s
+    player.update(16, real=0.5)
+    player.update(16, real=3)  # silent again while the letters are still up
+    player.update(16, real=0.375)
+    heartbeat(server, player)  # 3.875 s after the one before
+    player.update(16, real=2)
+    check(player.logged("[ServerLagWatch] Server answering again after 3.9 s") is not None
+          and player.count("Server answering again") == 1,
+          f"LAG-006 a silence that starts again while the letters are up is measured on its own: {player.logs()}")
 
 
 @test

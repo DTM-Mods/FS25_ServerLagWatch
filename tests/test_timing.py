@@ -42,6 +42,20 @@ def spec_events_run_every_listener_in_order():
 
 
 @test
+def spec_hook_goes_on_once_per_session():
+    game = new_game()
+    game.run("hooked = SpecializationUtil.raiseEvent; ServerLagWatch:deleteMap(); ServerLagWatch:loadMap('map')")
+    check(game.ev("SpecializationUtil.raiseEvent == hooked"),
+          "TIME-004 a second map load doesn't put a second timer on raiseEvent")
+    game.run("""
+        specA = newSpec("SpecA", {onUpdate = 1/128})
+        veh = newVehicle("tractor", {onUpdate = {specA}})
+        SpecializationUtil.raiseEvent(veh, "onDraw", 1)
+    """)
+    check(game.ev("#rawEvents") == 1, "TIME-004 an event without listeners still reaches the game's raiseEvent once")
+
+
+@test
 def each_spec_and_event_has_its_own_total():
     game = new_game()
     culprit = game.culprit_of("""
@@ -192,6 +206,21 @@ def other_mods_updates_are_timed():
     check(culprit == "mod FS25_Other: Closer:update, 15 ms in 1 call", f"TIME-020 a listener with only deleteMap: {culprit}")
 
 
+@test
+def a_later_map_load_does_not_time_mod_updates_again():
+    game = new_game(setup=OTHER_MOD)
+    game.run("timedOnce = FS25_Other.Listener.update; ServerLagWatch:deleteMap(); clearLogs(); ServerLagWatch:loadMap('map')")
+    check(game.ev("FS25_Other.Listener.update == timedOnce"), "TIME-021 the second map load puts no timer around the timer")
+    check(game.logged("Watching 2 mod update scripts,") is not None,
+          f"TIME-021 PKG-012 the log still counts both timed listeners: {game.logs()}")
+    game.update()
+    game.run("FS25_Other.Listener:update(16)")
+    check(game.ev("ServerLagWatch.touchedCount") == 1, "TIME-021 one timer, so one total in the frame")
+    game.update(300)
+    check(game.freeze() is not None and game.freeze()[1].endswith(":update, 31 ms in 1 call"),
+          f"TIME-021 and its time once: {game.freeze_line()}")
+
+
 # --- updateables and managers -----------------------------------------------------------------------------------
 
 @test
@@ -265,13 +294,20 @@ def a_mod_listener_that_is_also_an_updateable():
         FS25_Other = {Listener = newUpdater(1/32, {loadMap = function() end})}
         g_currentMission.updateables = {FS25_Other.Listener}
     """)
-    check(game.logged("Watching 1 mod update scripts, 1 updateables/managers") is not None,
-          f"TIME-031 the listener gets both timers: {game.logs()}")
-    culprit = game.culprit_of("FS25_Other.Listener:update(16)")
+    check(game.logged("Watching 1 mod update scripts, 0 updateables/managers") is not None,
+          f"TIME-034 the listener is not counted among the updateables: {game.logs()}")
+    game.run("timedOnce = FS25_Other.Listener.update; g_currentMission:addUpdateable(FS25_Other.Listener)")
+    check(game.ev("FS25_Other.Listener.update == timedOnce"),
+          "TIME-034 it keeps only the mod listener's timer, also when it is added as an updateable later")
+    game.update()
+    game.run("FS25_Other.Listener:update(16)")
+    check(game.ev("ServerLagWatch.touchedCount") == 1, "TIME-034 one timer, so one total in the frame")
+    game.update(300)
+    culprit = game.freeze()[1]
     check(culprit == "mod FS25_Other: Listener:update, 31 ms in 1 call",
-          f"TIME-031 its time counts once, under the mod listener's name: {culprit}")
-    check(game.freeze()[2] == 31, f"TIME-031 and once in the watched time: {game.freeze_line()}")
-    check(game.ev("#FS25_Other.Listener.calls") == 1, "TIME-031 its update runs once")
+          f"TIME-034 its time counts once, under the mod listener's name: {culprit}")
+    check(game.freeze()[2] == 31, f"TIME-034 and once in the watched time: {game.freeze_line()}")
+    check(game.ev("#FS25_Other.Listener.calls") == 1, "TIME-034 its update runs once")
 
 
 @test
